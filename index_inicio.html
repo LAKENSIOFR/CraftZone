@@ -2,420 +2,442 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Descubre texturas, addons, shaders y mapas para Minecraft Bedrock y Java en CraftZone.">
-<title>CraftZone | Recursos Minecraft</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CraftZone: descubre las mejores texturas, addons, shaders, mapas y tutoriales para Minecraft Bedrock y Java.">
+  <meta name="theme-color" content="#101410">
+  <title>CraftZone | Recursos para Minecraft</title>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#090e0b;
-  --panel:#121b15;
-  --panel2:#19251d;
-  --green:#79ed9a;
-  --text:#f3f8f3;
-  --muted:#a4b4a8;
-  --border:#293b2e;
-}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
-a{text-decoration:none;color:inherit}
-.container{width:min(1120px,92%);margin:auto}
-header{
-  background:#0d1510;
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:10;
-}
-.nav{
-  min-height:70px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-.logo{font-size:24px;font-weight:900}
-.logo span{color:var(--green)}
-nav{display:flex;gap:20px}
-nav a{color:var(--muted);font-size:14px}
-nav a:hover{color:var(--green)}
-.hero{
-  text-align:center;
-  padding:85px 15px 65px;
-  background:
-  radial-gradient(ellipse at 50% 0%,#245434 0%,transparent 65%);
-}
-.label{
-  display:inline-block;
-  color:var(--green);
-  border:1px solid #376d47;
-  background:#13251a;
-  padding:8px 15px;
-  border-radius:30px;
-  font-size:12px;
-  font-weight:bold;
-}
-.hero h1{
-  font-size:clamp(40px,7vw,68px);
-  line-height:1.05;
-  margin:22px 0;
-}
-.hero h1 span{color:var(--green)}
-.hero p{
-  max-width:600px;
-  margin:auto;
-  color:var(--muted);
-  line-height:1.7;
-}
-.search{
-  max-width:580px;
-  margin:30px auto 0;
-  display:flex;
-  gap:8px;
-  background:var(--panel);
-  padding:7px;
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-.search input{
-  flex:1;
-  min-width:0;
-  padding:12px;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  font-size:15px;
-}
-.search button,.main-button{
-  background:var(--green);
-  color:#07150b;
-  border:0;
-  border-radius:8px;
-  padding:12px 18px;
-  font-weight:bold;
-  cursor:pointer;
-}
-section{padding:45px 0}
-.heading{margin-bottom:22px}
-.heading h2{font-size:27px;margin-bottom:7px}
-.heading p{color:var(--muted);font-size:14px}
-.filters{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-.filter{
-  background:var(--panel);
-  border:1px solid var(--border);
-  color:var(--muted);
-  border-radius:30px;
-  padding:9px 15px;
-  cursor:pointer;
-}
-.filter.active,.filter:hover{
-  color:var(--green);
-  border-color:var(--green);
-  background:#17291d;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  overflow:hidden;
-  transition:.2s;
-}
-.card:hover{
-  transform:translateY(-4px);
-  border-color:#568963;
-}
-.art{
-  height:155px;
-  display:grid;
-  place-items:center;
-  font-size:55px;
-  background:linear-gradient(135deg,#254a30,#111b14);
-}
-.art.purple{background:linear-gradient(135deg,#40305b,#171321)}
-.art.blue{background:linear-gradient(135deg,#234b62,#111b27)}
-.art.gold{background:linear-gradient(135deg,#64502a,#211b10)}
-.info{padding:18px}
-.tags{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
-.tag{
-  font-size:11px;
-  color:var(--green);
-  background:#1c3022;
-  padding:5px 9px;
-  border-radius:20px;
-}
-.info h3{font-size:18px;margin-bottom:8px}
-.info p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-  min-height:42px;
-}
-.status{
-  display:inline-block;
-  margin-top:15px;
-  font-size:12px;
-  color:#e5c77a;
-}
-.categories{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-}
-.category{
-  padding:22px 10px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  text-align:center;
-  cursor:pointer;
-}
-.category:hover{border-color:var(--green)}
-.category .emoji{font-size:30px;margin-bottom:9px}
-.category strong{font-size:14px}
-.about{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:25px;
-  color:var(--muted);
-  line-height:1.7;
-}
-.about strong{color:white}
-footer{
-  border-top:1px solid var(--border);
-  padding:30px 0;
-  color:var(--muted);
-  font-size:12px;
-  text-align:center;
-  line-height:1.8;
-}
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:35px;
-  color:var(--muted);
-}
-[hidden]{display:none!important}
-@media(max-width:750px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .categories{grid-template-columns:repeat(2,1fr)}
-  nav{gap:12px}
-}
-@media(max-width:500px){
-  .nav{flex-direction:column;padding:15px}
-  .hero{padding:60px 10px 45px}
-  .search{flex-direction:column}
-  .search button{width:100%}
-  .grid{grid-template-columns:1fr}
-  .art{height:135px}
-}
-</style>
+  <style>
+    :root {
+      --bg: #0b0f0c;
+      --panel: #141b16;
+      --panel2: #1b251e;
+      --green: #65e572;
+      --text: #f2f5f2;
+      --muted: #9ba89d;
+      --border: #29352c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #101611;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 25px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      padding: 85px 20px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at top, #1b3821 0%, transparent 65%);
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--green);
+      border: 1px solid #376c3e;
+      background: #16251a;
+      border-radius: 30px;
+      padding: 6px 15px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 13px 25px;
+      border-radius: 9px;
+      background: var(--green);
+      color: #071009;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 55px 20px;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 15px;
+      background: var(--panel);
+      color: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    .search:focus {
+      border-color: var(--green);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 15px;
+      cursor: pointer;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--green);
+      color: #071009;
+      border-color: var(--green);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .resource {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 23px;
+      transition: 0.2s;
+    }
+
+    .resource:hover {
+      transform: translateY(-4px);
+      border-color: var(--green);
+    }
+
+    .resource-icon {
+      font-size: 35px;
+      margin-bottom: 13px;
+    }
+
+    .resource h3 {
+      margin-bottom: 8px;
+    }
+
+    .resource p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 45px;
+    }
+
+    .category {
+      display: inline-block;
+      color: var(--green);
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    .resource a {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .about {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .empty {
+      color: var(--muted);
+      grid-column: 1 / -1;
+      padding: 25px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 65px 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a class="logo" href="#">◆ CRAFT<span>ZONE</span></a>
+  <header>
+    <a class="logo" href="#">⛏ CraftZone</a>
+
     <nav>
-      <a href="#">Inicio</a>
+      <a href="#inicio">Inicio</a>
       <a href="#recursos">Recursos</a>
-      <a href="#categorias">Categorías</a>
-      <a href="#acerca">Acerca de</a>
+      <a href="#sobre">Sobre nosotros</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-<main>
-  <div class="hero">
-    <span class="label">MINECRAFT BEDROCK & JAVA</span>
-    <h1>Mejora tu mundo.<br><span>Descubre CraftZone.</span></h1>
-    <p>Encuentra texturas, addons, shaders y mapas para llevar tu experiencia de Minecraft al siguiente nivel.</p>
+  <main>
+    <section class="hero" id="inicio">
+      <span class="tag">TU MUNDO, TU ESTILO</span>
 
-    <div class="search">
-      <input id="search" type="search" placeholder="Buscar recursos...">
-      <button onclick="filterCards()">Buscar</button>
-    </div>
-  </div>
+      <h1>Mejora tu mundo.<br>
+        <span>Descubre CraftZone.</span>
+      </h1>
 
-  <section class="container" id="recursos">
-    <div class="heading">
-      <h2>Explorar recursos</h2>
-      <p>Descubre contenido para tu próxima aventura.</p>
-    </div>
+      <p>
+        Encuentra texturas, addons, shaders, mapas y mucho más
+        para llevar tu experiencia de Minecraft al siguiente nivel.
+      </p>
 
-    <div class="filters">
-      <button class="filter active" data-type="Todos">Todos</button>
-      <button class="filter" data-type="Texturas">Texturas</button>
-      <button class="filter" data-type="Addons">Addons</button>
-      <button class="filter" data-type="Shaders">Shaders</button>
-      <button class="filter" data-type="Mapas">Mapas</button>
-      <button class="filter" data-type="Bedrock">Bedrock</button>
-      <button class="filter" data-type="Java">Java</button>
-    </div>
+      <a class="hero-button" href="#recursos">Explorar recursos</a>
+    </section>
 
-    <div class="grid" id="grid">
+    <section class="section" id="recursos">
+      <h2>Explora recursos</h2>
+      <p class="section-description">
+        Encuentra contenido para Minecraft Bedrock y Java.
+      </p>
 
-      <article class="card" data-category="Texturas" data-edition="Bedrock Java" data-search="survival texturas bloques">
-        <div class="art">🧱</div>
-        <div class="info">
-          <div class="tags"><span class="tag">TEXTURAS</span><span class="tag">BEDROCK / JAVA</span></div>
-          <h3>Texturas Survival</h3>
-          <p>Encuentra packs para renovar los bloques y objetos de tu mundo.</p>
-          <span class="status">Próximamente: recursos verificados</span>
-        </div>
-      </article>
+      <input
+        class="search"
+        type="search"
+        id="search"
+        placeholder="🔎 Buscar texturas, addons, mapas..."
+      >
 
-      <article class="card" data-category="Texturas" data-edition="Java Bedrock" data-search="pvp combate espadas">
-        <div class="art purple">⚔️</div>
-        <div class="info">
-          <div class="tags"><span class="tag">TEXTURAS</span><span class="tag">PVP</span></div>
-          <h3>Texturas PvP</h3>
-          <p>Descubre packs con espadas, interfaces y diseños para combate.</p>
-          <span class="status">Próximamente: recursos verificados</span>
-        </div>
-      </article>
+      <div class="filters">
+        <button class="filter active" data-filter="todos">Todos</button>
+        <button class="filter" data-filter="texturas">Texturas</button>
+        <button class="filter" data-filter="addons">Addons</button>
+        <button class="filter" data-filter="shaders">Shaders</button>
+        <button class="filter" data-filter="mapas">Mapas</button>
+        <button class="filter" data-filter="tutoriales">Tutoriales</button>
+        <button class="filter" data-filter="bedrock">Bedrock</button>
+        <button class="filter" data-filter="java">Java</button>
+      </div>
 
-      <article class="card" data-category="Addons" data-edition="Bedrock" data-search="addons criaturas mobs animales">
-        <div class="art gold">🐉</div>
-        <div class="info">
-          <div class="tags"><span class="tag">ADDONS</span><span class="tag">BEDROCK</span></div>
-          <h3>Addons y criaturas</h3>
-          <p>Amplía tu mundo con nuevas criaturas y posibilidades.</p>
-          <span class="status">Próximamente: recursos verificados</span>
-        </div>
-      </article>
+      <div class="grid" id="resourceGrid">
 
-      <article class="card" data-category="Shaders" data-edition="Bedrock Java" data-search="shaders agua iluminación gráficos">
-        <div class="art blue">🌅</div>
-        <div class="info">
-          <div class="tags"><span class="tag">SHADERS</span><span class="tag">SEGÚN VERSIÓN</span></div>
-          <h3>Shaders y gráficos</h3>
-          <p>Explora mejoras visuales para transformar tus paisajes.</p>
-          <span class="status">Próximamente: recursos verificados</span>
-        </div>
-      </article>
+        <article class="resource" data-category="texturas" data-edition="bedrock">
+          <div class="resource-icon">🎨</div>
+          <h3>Texturas</h3>
+          <p>Descubre nuevos estilos visuales para tu mundo.</p>
+          <span class="category">TEXTURAS · BEDROCK</span>
+          <br>
+          <a href="#sobre">Próximamente →</a>
+        </article>
 
-      <article class="card" data-category="Mapas" data-edition="Bedrock Java" data-search="mapas aventura parkour survival">
-        <div class="art">🗺️</div>
-        <div class="info">
-          <div class="tags"><span class="tag">MAPAS</span><span class="tag">BEDROCK / JAVA</span></div>
-          <h3>Mapas de aventura</h3>
-          <p>Encuentra mundos de parkour, supervivencia y desafíos.</p>
-          <span class="status">Próximamente: recursos verificados</span>
-        </div>
-      </article>
+        <article class="resource" data-category="addons" data-edition="bedrock">
+          <div class="resource-icon">🧩</div>
+          <h3>Addons</h3>
+          <p>Agrega criaturas, objetos y nuevas aventuras.</p>
+          <span class="category">ADDONS · BEDROCK</span>
+          <br>
+          <a href="#sobre">Próximamente →</a>
+        </article>
 
-      <article class="card" data-category="Texturas" data-edition="Java Bedrock" data-search="medieval castillos bloques texturas">
-        <div class="art gold">🏰</div>
-        <div class="info">
-          <div class="tags"><span class="tag">TEXTURAS</span><span class="tag">MEDIEVAL</span></div>
-          <h3>Estilo medieval</h3>
-          <p>Descubre estilos para construir castillos y aldeas increíbles.</p>
-          <span class="status">Próximamente: recursos verificados</span>
-        </div>
-      </article>
+        <article class="resource" data-category="shaders" data-edition="bedrock">
+          <div class="resource-icon">🌅</div>
+          <h3>Shaders</h3>
+          <p>Mejora la iluminación y el aspecto de tu mundo.</p>
+          <span class="category">SHADERS · BEDROCK</span>
+          <br>
+          <a href="#sobre">Próximamente →</a>
+        </article>
 
-    </div>
-  </section>
+        <article class="resource" data-category="mapas" data-edition="java">
+          <div class="resource-icon">🗺️</div>
+          <h3>Mapas</h3>
+          <p>Explora aventuras, construcciones y desafíos.</p>
+          <span class="category">MAPAS · JAVA</span>
+          <br>
+          <a href="#sobre">Próximamente →</a>
+        </article>
 
-  <section class="container" id="categorias">
-    <div class="heading">
-      <h2>Explora por categoría</h2>
-      <p>Encuentra rápidamente lo que necesitas.</p>
-    </div>
-    <div class="categories">
-      <div class="category" onclick="chooseCategory('Texturas')"><div class="emoji">🧱</div><strong>Texturas</strong></div>
-      <div class="category" onclick="chooseCategory('Addons')"><div class="emoji">🐲</div><strong>Addons</strong></div>
-      <div class="category" onclick="chooseCategory('Shaders')"><div class="emoji">🌄</div><strong>Shaders</strong></div>
-      <div class="category" onclick="chooseCategory('Mapas')"><div class="emoji">🗺️</div><strong>Mapas</strong></div>
-    </div>
-  </section>
+        <article class="resource" data-category="tutoriales" data-edition="bedrock">
+          <div class="resource-icon">📚</div>
+          <h3>Tutoriales</h3>
+          <p>Aprende trucos y consejos para Minecraft.</p>
+          <span class="category">TUTORIALES · BEDROCK</span>
+          <br>
+          <a href="#sobre">Próximamente →</a>
+        </article>
 
-  <section class="container" id="acerca">
-    <div class="about">
-      <strong>¿Qué es CraftZone?</strong><br>
-      CraftZone es un directorio independiente para descubrir recursos de Minecraft Bedrock y Java. Queremos facilitar el acceso a los creadores originales y respetar sus condiciones de descarga y distribución.
-    </div>
-  </section>
-</main>
+        <article class="resource" data-category="texturas" data-edition="java">
+          <div class="resource-icon">🖥️</div>
+          <h3>Texturas Java</h3>
+          <p>Personaliza tu experiencia en Minecraft Java.</p>
+          <span class="category">TEXTURAS · JAVA</span>
+          <br>
+          <a href="#sobre">Próximamente →</a>
+        </article>
 
-<footer>
-  <div class="container">
-    © 2026 CraftZone. Proyecto independiente.<br>
-    Minecraft es una marca de Mojang Studios y Microsoft. CraftZone no está afiliado oficialmente con Mojang ni Microsoft.
-  </div>
-</footer>
+      </div>
+    </section>
 
-<script>
-let selected = "Todos";
+    <section class="section" id="sobre">
+      <div class="about">
+        <h2>¿Qué es CraftZone?</h2>
+        <p>
+          CraftZone es un proyecto creado para reunir recursos,
+          herramientas y tutoriales de Minecraft Bedrock y Java
+          en un solo lugar.
+        </p>
+        <p>
+          Los recursos enlazarán a sus páginas originales de sus
+          respectivos creadores.
+        </p>
+      </div>
+    </section>
+  </main>
 
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click", () => {
-    selected = button.dataset.type;
-    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-    button.classList.add("active");
-    filterCards();
-  });
-});
+  <footer>
+    <p>© 2026 CraftZone. Todos los derechos reservados.</p>
+    <p>
+      CraftZone es un proyecto independiente y no está afiliado
+      a Mojang ni a Microsoft.
+    </p>
+  </footer>
 
-function chooseCategory(category) {
-  selected = category;
-  document.querySelectorAll(".filter").forEach(b => {
-    b.classList.toggle("active", b.dataset.type === category);
-  });
-  filterCards();
-  document.getElementById("recursos").scrollIntoView({behavior:"smooth"});
-}
+  <script>
+    const search = document.getElementById("search");
+    const cards = document.querySelectorAll(".resource");
+    const filters = document.querySelectorAll(".filter");
 
-function filterCards() {
-  const query = document.getElementById("search").value.toLowerCase().trim();
-  let count = 0;
+    let currentFilter = "todos";
 
-  document.querySelectorAll(".card").forEach(card => {
-    const text = (card.innerText + " " + card.dataset.search).toLowerCase();
-    const category = card.dataset.category;
-    const edition = card.dataset.edition || "";
+    function filterResources() {
+      const query = search.value.toLowerCase();
 
-    const categoryMatch =
-      selected === "Todos" ||
-      category === selected ||
-      edition.includes(selected);
+      cards.forEach(card => {
+        const category = card.dataset.category;
+        const edition = card.dataset.edition;
+        const content = card.textContent.toLowerCase();
 
-    const searchMatch = text.includes(query);
-    const visible = categoryMatch && searchMatch;
+        const matchesSearch = content.includes(query);
 
-    card.hidden = !visible;
-    if (visible) count++;
-  });
+        const matchesFilter =
+          currentFilter === "todos" ||
+          category === currentFilter ||
+          edition === currentFilter;
 
-  let empty = document.getElementById("empty");
-  if (!count && !empty) {
-    empty = document.createElement("div");
-    empty.id = "empty";
-    empty.className = "empty";
-    empty.textContent = "No encontramos recursos con esa búsqueda.";
-    document.getElementById("grid").appendChild(empty);
-  }
-  if (count && empty) empty.remove();
-}
+        card.style.display =
+          matchesSearch && matchesFilter ? "block" : "none";
+      });
+    }
 
-document.getElementById("search").addEventListener("input", filterCards);
-</script>
+    search.addEventListener("input", filterResources);
+
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        filters.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        currentFilter = button.dataset.filter;
+        filterResources();
+      });
+    });
+  </script>
 
 </body>
 </html>
